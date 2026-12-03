@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="396" viewBox="0 0 840 396" role="img" aria-label="mharcky — portfolio. Mharcky DS. Conquilla, BSIT Student | Technical Writer and Quality Assurance">
+<title>mharcky — portfolio. Mharcky DS. Conquilla, BSIT Student | Technical Writer and Quality Assurance</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.in{animation:in .7s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.d0{animation-delay:.15s}.d1{animation-delay:.3s}.d2{animation-delay:.45s}.d3{animation-delay:.6s}.d4{animation-delay:.75s}.d5{animation-delay:.9s}
+.cursor{animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.in,.cursor{animation:none}}
+</style>
+<defs>
+<clipPath id="frame"><rect x="0" y="0" width="840" height="396" rx="18" /></clipPath>
+<clipPath id="c0"><rect x="40" y="26" width="760" height="302" rx="18" /></clipPath><clipPath id="c1"><rect x="272" y="338" width="296" height="50" rx="16" /></clipPath>
+<filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18"/></filter>
+<linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
+</defs>
+<g clip-path="url(#frame)">
+<rect width="840" height="396" fill="#0c2628"/>
+<path d="M0 134.64000000000001 C 252 182.16, 520.8 150.48, 840 277.2 V 396 H 0 Z" fill="#4a0e27"/>
+<path d="M0 229.67999999999998 C 235.20000000000002 205.92000000000002, 462.00000000000006 340.56, 840 324.71999999999997 V 396 H 0 Z" fill="#64112e"/>
+<path d="M0 340.56 C 184.8 293.04, 378 403.92, 588 396 H 0 Z" fill="#0f3234"/>
+<circle cx="722.4" cy="39.6" r="126.72" fill="#1d6a66" opacity=".55"/>
+<g clip-path="url(#c0)"><g filter="url(#blur)"><rect width="840" height="396" fill="#0c2628"/>
+<path d="M0 134.64000000000001 C 252 182.16, 520.8 150.48, 840 277.2 V 396 H 0 Z" fill="#4a0e27"/>
+<path d="M0 229.67999999999998 C 235.20000000000002 205.92000000000002, 462.00000000000006 340.56, 840 324.71999999999997 V 396 H 0 Z" fill="#64112e"/>
+<path d="M0 340.56 C 184.8 293.04, 378 403.92, 588 396 H 0 Z" fill="#0f3234"/>
+<circle cx="722.4" cy="39.6" r="126.72" fill="#1d6a66" opacity=".55"/></g></g>
+<rect x="40" y="26" width="760" height="302" rx="18" fill="#151a22" fill-opacity=".62"/>
+<rect x="40" y="26" width="760" height="302" rx="18" fill="url(#shine)"/>
+<rect x="40.5" y="26.5" width="759" height="301" rx="18" fill="none" stroke="url(#edge)"/>
+<g clip-path="url(#c1)"><g filter="url(#blur)"><rect width="840" height="396" fill="#0c2628"/>
+<path d="M0 134.64000000000001 C 252 182.16, 520.8 150.48, 840 277.2 V 396 H 0 Z" fill="#4a0e27"/>
+<path d="M0 229.67999999999998 C 235.20000000000002 205.92000000000002, 462.00000000000006 340.56, 840 324.71999999999997 V 396 H 0 Z" fill="#64112e"/>
+<path d="M0 340.56 C 184.8 293.04, 378 403.92, 588 396 H 0 Z" fill="#0f3234"/>
+<circle cx="722.4" cy="39.6" r="126.72" fill="#1d6a66" opacity=".55"/></g></g>
+<rect x="272" y="338" width="296" height="50" rx="16" fill="#151a22" fill-opacity=".62"/>
+<rect x="272" y="338" width="296" height="50" rx="16" fill="url(#shine)"/>
+<rect x="272.5" y="338.5" width="295" height="49" rx="16" fill="none" stroke="url(#edge)"/>
+<circle cx="60" cy="52" r="6" fill="#ff5f57"/><circle cx="80" cy="52" r="6" fill="#febc2e"/><circle cx="100" cy="52" r="6" fill="#28c840"/>
+<text x="420" y="57" font-size="14" font-weight="600" fill="#d2d9e2" text-anchor="middle">mharcky — portfolio</text>
+<line x1="40" y1="74" x2="800" y2="74" stroke="#fff" stroke-opacity=".12"/>
+<line x1="230" y1="74" x2="230" y2="328" stroke="#fff" stroke-opacity=".12"/>
+<rect x="54" y="90" width="162" height="30" rx="8" fill="#fff" fill-opacity=".1"/>
+<circle cx="72" cy="105" r="4" fill="#0a84ff"/><text x="88" y="110" font-size="13.5" font-weight="400" fill="#f5f5f7" >Home</text><circle cx="72" cy="139" r="4" fill="#0a84ff"/><text x="88" y="144" font-size="13.5" font-weight="400" fill="#f5f5f7" >About</text><circle cx="72" cy="173" r="4" fill="#0a84ff"/><text x="88" y="178" font-size="13.5" font-weight="400" fill="#f5f5f7" >Experience</text><circle cx="72" cy="207" r="4" fill="#0a84ff"/><text x="88" y="212" font-size="13.5" font-weight="400" fill="#f5f5f7" >Skills</text><circle cx="72" cy="241" r="4" fill="#0a84ff"/><text x="88" y="246" font-size="13.5" font-weight="400" fill="#f5f5f7" >Projects</text><circle cx="72" cy="275" r="4" fill="#0a84ff"/><text x="88" y="280" font-size="13.5" font-weight="400" fill="#f5f5f7" >Contact</text>
+<g class="in d0"><text x="262" y="136" font-size="40" font-weight="700" fill="#f5f5f7" >Mharcky DS. Conquilla</text></g>
+<g class="in d1"><text x="262" y="172" font-size="17" font-weight="400" fill="#d2d9e2" >BSIT Student | Technical Writer and Quality Assurance</text></g>
+<g class="in d2"><text x="262" y="208" font-size="14" font-weight="400" fill="#64d2ff" style="font-family:ui-monospace,SFMono-Regular,Consolas,monospace" textLength="270" lengthAdjust="spacingAndGlyphs">> Meycauayan, Bulacan, Philippines</text><rect class="cursor" x="538" y="196" width="8" height="15" fill="#64d2ff"/></g>
+<g class="in d3"><rect x="262" y="238" width="152" height="30" rx="15" fill="#fff" fill-opacity=".09" stroke="#fff" stroke-opacity=".18"/><text x="338" y="258" font-size="12.5" font-weight="400" fill="#f5f5f7" text-anchor="middle">4th-year BSIT student</text></g><g class="in d4"><rect x="422" y="238" width="218" height="30" rx="15" fill="#fff" fill-opacity=".09" stroke="#fff" stroke-opacity=".18"/><text x="531" y="258" font-size="12.5" font-weight="400" fill="#f5f5f7" text-anchor="middle">Technical Writer &amp; QA on XillaFit</text></g><g class="in d5"><rect x="262" y="278" width="238" height="30" rx="15" fill="#fff" fill-opacity=".09" stroke="#fff" stroke-opacity=".18"/><text x="381" y="298" font-size="12.5" font-weight="400" fill="#f5f5f7" text-anchor="middle">Was Full-Stack Developer on WAV-E</text></g>
+<g class="in d0"><rect x="286" y="348" width="30" height="30" rx="8" fill="#7d6bf0"/><rect x="286" y="348" width="30" height="30" rx="8" fill="url(#shine)"/></g><g class="in d1"><rect x="325" y="348" width="30" height="30" rx="8" fill="#ff9f0a"/><rect x="325" y="348" width="30" height="30" rx="8" fill="url(#shine)"/></g><g class="in d2"><rect x="364" y="348" width="30" height="30" rx="8" fill="#0a84ff"/><rect x="364" y="348" width="30" height="30" rx="8" fill="url(#shine)"/></g><g class="in d3"><rect x="403" y="348" width="30" height="30" rx="8" fill="#3a3f4b"/><rect x="403" y="348" width="30" height="30" rx="8" fill="url(#shine)"/></g><g class="in d4"><rect x="442" y="348" width="30" height="30" rx="8" fill="#e0b020"/><rect x="442" y="348" width="30" height="30" rx="8" fill="url(#shine)"/></g><g class="in d5"><rect x="481" y="348" width="30" height="30" rx="8" fill="#30d158"/><rect x="481" y="348" width="30" height="30" rx="8" fill="url(#shine)"/></g><g class="in d0"><rect x="520" y="348" width="30" height="30" rx="8" fill="#bf5af2"/><rect x="520" y="348" width="30" height="30" rx="8" fill="url(#shine)"/></g>
+</g>
+</svg>
