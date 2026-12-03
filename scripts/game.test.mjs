@@ -25,3 +25,16 @@ test('empty calendar still renders; bad response throws', () => {
   assert.doesNotMatch(render(days.map(d => ({ ...d, level: 0 })), 'dark'), /NaN|undefined/)
   assert.throws(() => parseCalendar({ errors: [{ message: 'Bad credentials' }] }), /Bad credentials/)
 })
+
+test('Glim is 2x, labelled, readable at README width, and never covers the label', () => {
+  for (const theme of ['dark', 'light']) {
+    const svg = render(days, theme)
+    const width = Number(svg.match(/viewBox="0 0 (\d+)/)[1])
+    const label = svg.match(/<text[^>]* y="(\d+)"[^>]*font-size="(\d+)"[^>]*>Glim's commit run<\/text>/)
+    assert.ok(label, 'label missing')
+    assert.ok(Number(label[2]) * 846 / width >= 14)
+    assert.match(svg, /<rect class="bulb" x="12" y="0" width="8" height="4"/)
+    const ys = [...svg.match(/@keyframes gy\{.*/)[0].matchAll(/translateY\(([\d.-]+)px/g)].map(m => Number(m[1]))
+    assert.ok(Math.min(...ys) > Number(label[1]) + 4)
+  }
+})
