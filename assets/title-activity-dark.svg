@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 72" width="1200" height="72" role="img" aria-label="Activity">
+<title>Activity</title>
+<style>
+text{font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.run{animation:slide 4s ease-in-out infinite alternate}@keyframes slide{from{transform:translateX(-90px)}to{transform:translateX(90px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<text x="600" y="42" text-anchor="middle" font-size="34" font-weight="700" fill="#f4f7ff">Activity</text>
+<rect x="480" y="58" width="240" height="4" rx="2" fill="#d5def0" opacity=".18"/>
+<rect class="run" x="570" y="58" width="60" height="4" rx="2" fill="#5eb0ff"/>
+</svg>

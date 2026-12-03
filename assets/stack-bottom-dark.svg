@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 28" width="1200" height="28" aria-hidden="true">
+<style>
+text{font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.run{animation:slide 9s ease-in-out infinite alternate}@keyframes slide{from{transform:translateX(-400px)}to{transform:translateX(400px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><linearGradient id="g"><stop offset="0" stop-color="#14b8a6" stop-opacity="0"/><stop offset=".5" stop-color="#5eb0ff"/><stop offset="1" stop-color="#14b8a6" stop-opacity="0"/></linearGradient></defs>
+<g transform="matrix(1 0 0 -1 0 28)"><path d="M17 28V24Q17 6 39 6H1161Q1183 6 1183 24V28" fill="#5eb0ff" fill-opacity=".07" stroke="#5eb0ff" stroke-opacity=".35" stroke-width="1.5"/>
+<rect class="run" x="450" y="5" width="300" height="3" fill="url(#g)"/></g>
+</svg>

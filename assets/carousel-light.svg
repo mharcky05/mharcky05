@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="About: I'm a fourth-year BSIT student at Pambayang Dalubhasaan ng Marilao. In my third year I was the Full-Stack Developer on WAV-E, a web-based resort reservation system for L'Escapade Private Villa, where I built both the front end and the back end. Focus: On our capstone, XillaFit, I'm the Technical Writer: I prepare and maintain the project documentation and support the team across every phase. Created and maintained technical documentation covering requirements, features, and workflows. Education: B.S. Information Technology Pambayang Dalubhasaan ng Marilao 2023 - present">
+<title>About: I'm a fourth-year BSIT student at Pambayang Dalubhasaan ng Marilao. In my third year I was the Full-Stack Developer on WAV-E, a web-based resort reservation system for L'Escapade Private Villa, where I built both the front end and the back end. Focus: On our capstone, XillaFit, I'm the Technical Writer: I prepare and maintain the project documentation and support the team across every phase. Created and maintained technical documentation covering requirements, features, and workflows. Education: B.S. Information Technology Pambayang Dalubhasaan ng Marilao 2023 - present</title>
+<style>
+text{font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.b0{animation:d0 18s ease-in-out infinite alternate}.b1{animation:d1 22s ease-in-out infinite alternate}.b2{animation:d2 25s ease-in-out infinite alternate}
+@keyframes d0{to{transform:translate(260px,40px)}}@keyframes d1{to{transform:translate(-300px,-40px)}}@keyframes d2{to{transform:translate(-220px,60px)}}
+.s{opacity:0;animation:fade 12s ease-in-out infinite}.first{opacity:1}
+@keyframes fade{0%,1.5%{opacity:0}4.5%,33.333%{opacity:1}35.5%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="55"/></filter>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#33598f" stop-opacity="0.28"/><stop offset="0.5" stop-color="#33598f" stop-opacity="0.1"/><stop offset="1" stop-color="#33598f" stop-opacity="0.22"/></linearGradient>
+<clipPath id="card"><rect width="1200" height="360" rx="28"/></clipPath></defs>
+<g clip-path="url(#card)"><rect width="1200" height="360" fill="#eef4fd"/>
+<g filter="url(#blur)"><ellipse class="b0" cx="250" cy="72" rx="230" ry="136.8" fill="#4ea8ff" opacity="0.6"/><ellipse class="b1" cx="700" cy="324" rx="270" ry="129.6" fill="#2dd4bf" opacity="0.52"/><ellipse class="b2" cx="980" cy="72" rx="220" ry="140.4" fill="#8ea2ff" opacity="0.5"/></g></g>
+<rect x="16" y="16" width="1168" height="328" rx="22" fill="#ffffff" fill-opacity="0.42" stroke="url(#edge)" stroke-width="1.5"/>
+<g class="s first" style="animation-delay:0s"><text x="80" y="106" font-size="42" font-weight="800" fill="#0b1730">About</text>
+<text x="80" y="164" font-size="26" fill="#243553">I'm a fourth-year BSIT student at Pambayang Dalubhasaan ng Marilao.</text>
+<text x="80" y="202" font-size="26" fill="#243553">In my third year I was the Full-Stack Developer on WAV-E, a web-based</text>
+<text x="80" y="240" font-size="26" fill="#243553">resort reservation system for L'Escapade Private Villa, where I built</text>
+<text x="80" y="278" font-size="26" fill="#243553">both the front end and the back end.</text></g>
+<g class="s" style="animation-delay:-8s"><text x="80" y="106" font-size="42" font-weight="800" fill="#0b1730">Focus</text>
+<text x="80" y="164" font-size="26" fill="#243553">On our capstone, XillaFit, I'm the Technical Writer: I prepare and</text>
+<text x="80" y="202" font-size="26" fill="#243553">maintain the project documentation and support the team across every phase.</text>
+<text x="80" y="240" font-size="26" fill="#243553">Created and maintained technical documentation covering requirements,</text>
+<text x="80" y="278" font-size="26" fill="#243553">features, and workflows.</text></g>
+<g class="s" style="animation-delay:-4s"><text x="80" y="106" font-size="42" font-weight="800" fill="#0b1730">Education</text>
+<text x="80" y="164" font-size="26" fill="#243553">B.S. Information Technology</text>
+<text x="80" y="202" font-size="26" fill="#243553">Pambayang Dalubhasaan ng Marilao</text>
+<text x="80" y="240" font-size="26" fill="#243553">2023 - present</text></g>
+<circle cx="568" cy="316" r="6" fill="#243553" opacity=".3"/><circle class="s first" style="animation-delay:0s" cx="568" cy="316" r="6" fill="#0a6fd6"/><circle cx="600" cy="316" r="6" fill="#243553" opacity=".3"/><circle class="s" style="animation-delay:-8s" cx="600" cy="316" r="6" fill="#0a6fd6"/><circle cx="632" cy="316" r="6" fill="#243553" opacity=".3"/><circle class="s" style="animation-delay:-4s" cx="632" cy="316" r="6" fill="#0a6fd6"/>
+</svg>

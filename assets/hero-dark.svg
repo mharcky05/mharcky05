@@ -5,6 +5,8 @@
 <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.2" fill="#ffffff" fill-opacity=".11"/></pattern>
 <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".50"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".08"/><stop offset="1" stop-color="#ffffff" stop-opacity=".26"/></linearGradient>
 <clipPath id="card"><rect width="1200" height="320" rx="28"/></clipPath>
+<clipPath id="name"><text x="600" y="148" font-size="76" font-weight="800" letter-spacing="-1.5">Mharcky DS. Conquilla</text></clipPath>
+<linearGradient id="shine"><stop offset="0" stop-color="#7dd3fc" stop-opacity="0"/><stop offset=".5" stop-color="#7dd3fc"/><stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/></linearGradient>
 </defs>
 <style>
 text{font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;text-anchor:middle}
@@ -14,7 +16,9 @@ text{font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;t
 @keyframes d0{to{transform:translate(260px,70px)}}
 @keyframes d1{to{transform:translate(-300px,-60px)}}
 @keyframes d2{to{transform:translate(-220px,100px)}}
-@media (prefers-reduced-motion:reduce){.b0,.b1,.b2{animation:none}}
+.shine{animation:shine 7s ease-in-out infinite}
+@keyframes shine{0%{transform:translateX(0)}60%,100%{transform:translateX(1300px)}}
+@media (prefers-reduced-motion:reduce){.b0,.b1,.b2{animation:none}.shine{display:none}}
 </style>
 <g clip-path="url(#card)">
 <rect width="1200" height="320" fill="#080d18"/>
@@ -22,6 +26,7 @@ text{font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;t
 <rect x="24" y="24" width="1152" height="272" rx="22" fill="#ffffff" fill-opacity=".05" stroke="url(#edge)" stroke-width="1.5"/>
 <rect x="24" y="24" width="1152" height="272" rx="22" fill="url(#dots)"/>
 <text x="600" y="148" font-size="76" font-weight="800" letter-spacing="-1.5" fill="#f4f7ff">Mharcky DS. Conquilla</text>
+<g clip-path="url(#name)"><rect class="shine" x="-200" y="70" width="200" height="100" fill="url(#shine)"/></g>
 <rect x="159" y="196" width="300" height="50" rx="25" fill="#ffffff" fill-opacity=".08" stroke="url(#edge)" stroke-width="1.5"/><text x="309" y="228" font-size="20" font-weight="500" fill="#d5def0">BS Information Technology</text>
 <rect x="477" y="196" width="310" height="50" rx="25" fill="#ffffff" fill-opacity=".08" stroke="url(#edge)" stroke-width="1.5"/><text x="632" y="228" font-size="20" font-weight="500" fill="#d5def0">Technical Writer · XillaFit</text>
 <rect x="805" y="196" width="236" height="50" rx="25" fill="#ffffff" fill-opacity=".08" stroke="url(#edge)" stroke-width="1.5"/><text x="923" y="228" font-size="20" font-weight="500" fill="#d5def0">Full-Stack · WAV-E</text>

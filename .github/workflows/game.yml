@@ -20,6 +20,12 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_LOGIN: ${{ github.repository_owner }}
 
+      - name: Render the streak card
+        run: node scripts/streak.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_LOGIN: ${{ github.repository_owner }}
+
       # The output branch holds only the generated files, so each run replaces it.
       - name: Publish to the output branch
         working-directory: dist
@@ -27,6 +33,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           git init -q -b output
-          git add game-dark.svg game-light.svg
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Update game"
+          git add game-dark.svg game-light.svg streak-dark.svg streak-light.svg
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Update game and streak"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output

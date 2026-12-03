@@ -14,7 +14,7 @@ export async function fetchCalendar(login, token) {
     method: 'POST',
     headers: { authorization: `Bearer ${token}`, 'user-agent': 'contribution-game' },
     body: JSON.stringify({
-      query: 'query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{weeks{contributionDays{weekday contributionLevel}}}}}}',
+      query: 'query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount weekday contributionLevel}}}}}}',
       variables: { login },
     }),
   })
@@ -28,8 +28,37 @@ export function parseCalendar(json) {
   return weeks.flatMap((week, col) => week.contributionDays.map(day => {
     const level = LEVELS.indexOf(day.contributionLevel)
     if (level < 0) throw new Error(`Unknown contribution level: ${day.contributionLevel}`)
-    return { col, row: day.weekday, level }
+    return { col, row: day.weekday, level, date: day.date, count: day.contributionCount }
   }))
+}
+
+// The public profile graph: unlike a workflow token, it shows exactly what visitors see, private counts included.
+export function parseHtml(html) {
+  const tips = new Map([...html.matchAll(/<tool-tip[^>]*\sfor="([^"]+)"[^>]*>\s*([^<]*)/g)].map(m => [m[1], m[2]]))
+  const days = [...html.matchAll(/<td[^>]*\sdata-date="[^>]*>/g)].map(([td]) => {
+    const attr = name => td.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1]
+    const id = attr('id'), level = Number(attr('data-level') ?? NaN)
+    const at = id?.match(/-(\d+)-(\d+)$/), count = tips.get(id)?.match(/^(No|[\d,]+) contributions?\b/)?.[1]
+    if (!at || !(level >= 0 && level <= 4)) throw new Error(`Unreadable contribution cell: ${td}`)
+    if (!count) throw new Error(`No count for contribution cell ${id}`)
+    return { col: Number(at[2]), row: Number(at[1]), level, date: attr('data-date'), count: count === 'No' ? 0 : Number(count.replaceAll(',', '')) }
+  })
+  if (!days.length) throw new Error('No contribution days in HTML')
+  return days.sort((a, b) => a.date.localeCompare(b.date))
+}
+
+export async function loadDays(file) {
+  if (file) return parseCalendar(JSON.parse(readFileSync(file, 'utf8')))
+  const { GITHUB_TOKEN, GITHUB_LOGIN = 'mharcky05' } = process.env
+  try {
+    const res = await fetch(`https://github.com/users/${GITHUB_LOGIN}/contributions`, { headers: { 'user-agent': 'contribution-game' }, signal: AbortSignal.timeout(20000) })
+    if (!res.ok) throw new Error(`Contributions page HTTP ${res.status}`)
+    return parseHtml(await res.text())
+  } catch (error) {
+    if (!GITHUB_TOKEN) throw error
+    console.log(`::warning::${error.message}; falling back to GraphQL`)
+    return parseCalendar(await fetchCalendar(GITHUB_LOGIN, GITHUB_TOKEN))
+  }
 }
 
 // Left to right, snaking down then up inside neighbouring columns so hops stay short.
@@ -64,7 +93,7 @@ export function render(days, theme) {
     hits.push({ day, t })
   }
   move({ x: width, y: at.y }, Math.max(0.6, (width - at.x) / 160))
-  const total = t + 2 // pause while the boxes grow back
+  const total = t + 2 // pause before the next lap
   const pct = s => `${((s / total) * 100).toFixed(3)}%`
 
   const frames = (name, axis) => `@keyframes ${name}{${points.map((p, i) => {
@@ -74,7 +103,7 @@ export function render(days, theme) {
 
   const css = [frames('gx', 'X'), frames('gy', 'Y')]
   const boxes = hits.map(({ day, t }, i) => {
-    css.push(`@keyframes b${i}{0%,${pct(t)}{transform:scale(1);opacity:1}${pct(t + 0.1)}{transform:scale(1.5);opacity:.9}${pct(t + 0.22)},${pct(total - 0.8)}{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}`)
+    css.push(`@keyframes b${i}{0%,${pct(t)}{transform:scale(1);opacity:1}${pct(t + 0.1)}{transform:scale(1.5);opacity:.9}${pct(t + 0.22)},${pct(t + 0.6)}{transform:scale(0);opacity:0}${pct(t + 0.9)}{transform:scale(1)}100%{transform:scale(1);opacity:1}}`)
     css.push(`@keyframes s${i}{0%,${pct(t)}{transform:scale(.4);opacity:0}${pct(t + 0.08)}{opacity:1}${pct(t + 0.45)},100%{transform:scale(2.2);opacity:0}}`)
     const at = `x="${x(day.col)}" y="${y(day.row)}"`, fill = c.cells[day.level]
     const shards = [[0, 0], [8, 0], [0, 8], [8, 8]].map(([dx, dy]) => `<rect x="${x(day.col) + dx}" y="${y(day.row) + dy}" width="3" height="3"/>`).join('')
@@ -113,12 +142,9 @@ ${boxes.join('')}
 `
 }
 
-// Usage: node scripts/game.mjs [calendar.json]   (no file: needs GITHUB_TOKEN and GITHUB_LOGIN)
+// Usage: node scripts/game.mjs [calendar.json]   (no file: reads the public profile of GITHUB_LOGIN)
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  const file = process.argv[2]
-  const { GITHUB_TOKEN, GITHUB_LOGIN } = process.env
-  if (!file && !(GITHUB_TOKEN && GITHUB_LOGIN)) throw new Error('Set GITHUB_TOKEN and GITHUB_LOGIN, or pass a calendar JSON file')
-  const days = parseCalendar(file ? JSON.parse(readFileSync(file, 'utf8')) : await fetchCalendar(GITHUB_LOGIN, GITHUB_TOKEN))
+  const days = await loadDays(process.argv[2])
   mkdirSync('dist', { recursive: true })
   for (const theme of Object.keys(THEMES)) writeFileSync(`dist/game-${theme}.svg`, render(days, theme))
   console.log(`dist/game-dark.svg, dist/game-light.svg: ${route(days).length} active days`)

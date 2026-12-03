@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 140" width="1200" height="140" role="img" aria-label="Meycauayan, Bulacan, Philippines">
+<title>Meycauayan, Bulacan, Philippines</title>
+<style>
+text{font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.b0{animation:d0 18s ease-in-out infinite alternate}.b1{animation:d1 22s ease-in-out infinite alternate}.b2{animation:d2 25s ease-in-out infinite alternate}
+@keyframes d0{to{transform:translate(260px,40px)}}@keyframes d1{to{transform:translate(-300px,-40px)}}@keyframes d2{to{transform:translate(-220px,60px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="55"/></filter>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.08"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.26"/></linearGradient>
+<clipPath id="card"><rect width="1200" height="140" rx="28"/></clipPath></defs>
+<g clip-path="url(#card)"><rect width="1200" height="140" fill="#080d18"/>
+<g filter="url(#blur)"><ellipse class="b0" cx="250" cy="28" rx="230" ry="53.2" fill="#0a84ff" opacity="0.62"/><ellipse class="b1" cx="700" cy="126" rx="270" ry="50.4" fill="#14b8a6" opacity="0.48"/><ellipse class="b2" cx="980" cy="28" rx="220" ry="54.6" fill="#3b5bdb" opacity="0.55"/></g></g>
+<rect x="16" y="16" width="1168" height="108" rx="22" fill="#ffffff" fill-opacity="0.05" stroke="url(#edge)" stroke-width="1.5"/>
+<text x="600" y="79" text-anchor="middle" font-size="26" font-weight="600" fill="#f4f7ff">Meycauayan, Bulacan, Philippines</text>
+</svg>
