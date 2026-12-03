@@ -1,0 +1,124 @@
+// Renders the contribution calendar as a mini-game: Glim, a small lantern-bot, hops across the active days.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
+
+const STEP = 14, CELL = 11, LEFT = 30, TOP = 52, SPRITE_W = 16, SPRITE_H = 18
+const LEVELS = ['NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE']
+const THEMES = {
+  dark: { cells: ['#161b22', '#0c2d5e', '#10509e', '#1a74e0', '#5eb0ff'], body: '#e6edf7', visor: '#0d1117', eye: '#22d3ee', bulb: '#ffd166' },
+  light: { cells: ['#ebedf0', '#b6dcff', '#6cb6ff', '#2188f0', '#0a5cc2'], body: '#344054', visor: '#101828', eye: '#67e8f9', bulb: '#f59e0b' },
+}
+
+export async function fetchCalendar(login, token) {
+  const res = await fetch('https://api.github.com/graphql', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${token}`, 'user-agent': 'contribution-game' },
+    body: JSON.stringify({
+      query: 'query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{weeks{contributionDays{weekday contributionLevel}}}}}}',
+      variables: { login },
+    }),
+  })
+  if (!res.ok) throw new Error(`GitHub GraphQL HTTP ${res.status}`)
+  return res.json()
+}
+
+export function parseCalendar(json) {
+  const weeks = json?.data?.user?.contributionsCollection?.contributionCalendar?.weeks
+  if (!weeks?.length) throw new Error(`No calendar in response: ${JSON.stringify(json?.errors ?? json)}`)
+  return weeks.flatMap((week, col) => week.contributionDays.map(day => {
+    const level = LEVELS.indexOf(day.contributionLevel)
+    if (level < 0) throw new Error(`Unknown contribution level: ${day.contributionLevel}`)
+    return { col, row: day.weekday, level }
+  }))
+}
+
+// Left to right, snaking down then up inside neighbouring columns so hops stay short.
+export function route(days) {
+  const cols = [...new Set(days.filter(d => d.level).map(d => d.col))].sort((a, b) => a - b)
+  return cols.flatMap((col, i) => days.filter(d => d.level && d.col === col).sort((a, b) => (i % 2 ? b.row - a.row : a.row - b.row)))
+}
+
+export function render(days, theme) {
+  const c = THEMES[theme]
+  const columns = Math.max(...days.map(d => d.col)) + 1
+  const width = LEFT * 2 + columns * STEP, height = TOP + 7 * STEP + 16
+  const x = col => LEFT + col * STEP, y = row => TOP + row * STEP
+  const stand = d => ({ x: x(d.col) + CELL / 2 - SPRITE_W / 2, y: y(d.row) - SPRITE_H + 3 })
+
+  // Waypoints: t in seconds; `lift` marks the top of a jump.
+  const start = { x: -SPRITE_W, y: stand({ col: 0, row: 3 }).y }
+  const points = [{ t: 0, ...start }]
+  const hits = []
+  let t = 0, at = start
+  const move = (to, secs, jump) => {
+    if (jump) points.push({ t: t + secs / 2, x: (at.x + to.x) / 2, y: Math.min(at.y, to.y) - jump, lift: true })
+    t += secs
+    points.push({ t, ...to })
+    at = to
+  }
+  for (const day of route(days)) {
+    const to = stand(day)
+    const runTo = to.x - STEP * 2
+    if (runTo > at.x) move({ x: runTo, y: at.y }, (runTo - at.x) / 160)
+    move(to, 0.26, 14)
+    hits.push({ day, t })
+  }
+  move({ x: width, y: at.y }, Math.max(0.6, (width - at.x) / 160))
+  const total = t + 2 // pause while the boxes grow back
+  const pct = s => `${((s / total) * 100).toFixed(3)}%`
+
+  const frames = (name, axis) => `@keyframes ${name}{${points.map((p, i) => {
+    const ease = axis === 'Y' && points[i + 1] ? `;animation-timing-function:${p.lift ? 'ease-in' : points[i + 1].lift ? 'ease-out' : 'linear'}` : ''
+    return `${pct(p.t)}{transform:translate${axis}(${p[axis.toLowerCase()].toFixed(1)}px)${ease}}`
+  }).join('')}100%{transform:translate${axis}(${(axis === 'X' ? width : at.y).toFixed(1)}px)}}`
+
+  const css = [frames('gx', 'X'), frames('gy', 'Y')]
+  const boxes = hits.map(({ day, t }, i) => {
+    css.push(`@keyframes b${i}{0%,${pct(t)}{transform:scale(1);opacity:1}${pct(t + 0.1)}{transform:scale(1.5);opacity:.9}${pct(t + 0.22)},${pct(total - 0.8)}{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}`)
+    css.push(`@keyframes s${i}{0%,${pct(t)}{transform:scale(.4);opacity:0}${pct(t + 0.08)}{opacity:1}${pct(t + 0.45)},100%{transform:scale(2.2);opacity:0}}`)
+    const at = `x="${x(day.col)}" y="${y(day.row)}"`, fill = c.cells[day.level]
+    const shards = [[0, 0], [8, 0], [0, 8], [8, 8]].map(([dx, dy]) => `<rect x="${x(day.col) + dx}" y="${y(day.row) + dy}" width="3" height="3"/>`).join('')
+    return `<rect class="a" ${at} width="${CELL}" height="${CELL}" rx="2.5" fill="${fill}" style="animation-name:b${i}"/><g class="a s" fill="${fill}" style="animation-name:s${i}">${shards}</g>`
+  })
+
+  const grid = days.map(d => `<rect x="${x(d.col)}" y="${y(d.row)}" width="${CELL}" height="${CELL}" rx="2.5" fill="${c.cells[0]}"/>`).join('')
+  // Glim, drawn on a 2px pixel grid (8 x 9 pixels).
+  const px = (col, row, w, h, fill, cls = '') => `<rect${cls && ` class="${cls}"`} x="${col * 2}" y="${row * 2}" width="${w * 2}" height="${h * 2}" fill="${fill}"/>`
+  const glim = [
+    px(3, 0, 2, 1, c.bulb, 'bulb'), px(3.5, 1, 1, 1, c.body),
+    px(1, 2, 6, 1, c.body), px(0, 3, 8, 4, c.body), px(1, 3.5, 6, 2, c.visor),
+    px(2, 4, 1, 1, c.eye), px(5, 4, 1, 1, c.eye), px(1, 7, 6, 0.5, c.body),
+    px(1.5, 7.5, 1.5, 1.5, c.body, 'leg'), px(5, 7.5, 1.5, 1.5, c.body, 'leg two'),
+  ].join('')
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="Glim, a small pixel lantern-bot, hopping across the contribution grid and popping active days">
+<title>Contribution mini-game</title>
+<style>
+.a{transform-box:fill-box;transform-origin:center;animation:${total.toFixed(2)}s linear infinite}
+.s{opacity:0}
+.x{transform:translateX(${x(0)}px);animation:gx ${total.toFixed(2)}s linear infinite}
+.y{transform:translateY(${start.y}px);animation:gy ${total.toFixed(2)}s linear infinite}
+.leg{animation:step .24s steps(1) infinite}.two{animation-delay:-.12s}
+.bulb{animation:glow 1.2s ease-in-out infinite}
+@keyframes step{50%{transform:translateY(-2px)}}
+@keyframes glow{50%{opacity:.35}}
+${css.join('\n')}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+${grid}
+${boxes.join('')}
+<g class="x"><g class="y" shape-rendering="crispEdges">${glim}</g></g>
+</svg>
+`
+}
+
+// Usage: node scripts/game.mjs [calendar.json]   (no file: needs GITHUB_TOKEN and GITHUB_LOGIN)
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  const file = process.argv[2]
+  const { GITHUB_TOKEN, GITHUB_LOGIN } = process.env
+  if (!file && !(GITHUB_TOKEN && GITHUB_LOGIN)) throw new Error('Set GITHUB_TOKEN and GITHUB_LOGIN, or pass a calendar JSON file')
+  const days = parseCalendar(file ? JSON.parse(readFileSync(file, 'utf8')) : await fetchCalendar(GITHUB_LOGIN, GITHUB_TOKEN))
+  mkdirSync('dist', { recursive: true })
+  for (const theme of Object.keys(THEMES)) writeFileSync(`dist/game-${theme}.svg`, render(days, theme))
+  console.log(`dist/game-dark.svg, dist/game-light.svg: ${route(days).length} active days`)
+}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-labelledby="t">
+  <title id="t">Mharcky DS. Conquilla, 4th-year BSIT student</title>
+  <defs>
+    <filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="38"/></filter>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b7bb5" stop-opacity="0.7"/><stop offset=".5" stop-color="#5b7bb5" stop-opacity="0.11666666666666665"/><stop offset="1" stop-color="#5b7bb5" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="shine">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="0.85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="strip"><rect x="90" y="62" width="1020" height="136" rx="24"/></clipPath>
+  </defs>
+  <style>
+    text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;text-anchor:middle}
+    .sweep{animation:sweep 6s ease-in-out infinite}
+    @keyframes sweep{0%{transform:translateX(0)}70%,100%{transform:translateX(1400px)}}
+    @media (prefers-reduced-motion:reduce){.sweep{animation:none}}
+  </style>
+  <g filter="url(#blur)" opacity="0.3">
+    <ellipse cx="330" cy="105" rx="150" ry="52" fill="#0a84ff"/>
+    <ellipse cx="640" cy="165" rx="170" ry="40" fill="#22d3ee"/>
+    <ellipse cx="900" cy="100" rx="130" ry="50" fill="#8b5cf6"/>
+  </g>
+  <rect x="90" y="62" width="1020" height="136" rx="24" fill="#ffffff" fill-opacity="0.62" stroke="url(#edge)" stroke-width="1.5"/>
+  <g clip-path="url(#strip)"><g class="sweep"><path d="M-180 62h130l-70 136h-130z" fill="url(#shine)"/></g></g>
+  <text x="600" y="128" font-size="46" font-weight="600" fill="#101828">Mharcky DS. Conquilla</text>
+  <text x="600" y="170" font-size="21" letter-spacing="3" fill="#475467">4th-year BSIT student</text>
+</svg>
