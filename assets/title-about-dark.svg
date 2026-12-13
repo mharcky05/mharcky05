@@ -1,11 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 72" width="1200" height="72" role="img" aria-label="About">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 80" width="1200" height="80" role="img" aria-label="About">
 <title>About</title>
 <style>
 text{font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
 .run{animation:slide 4s ease-in-out infinite alternate}@keyframes slide{from{transform:translateX(-90px)}to{transform:translateX(90px)}}
+.in{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.sp{transform-box:fill-box;transform-origin:center;animation:sp 2.4s ease-in-out infinite}.sp2{animation-delay:-1.2s}@keyframes sp{0%,100%{transform:scale(.4) rotate(0);opacity:.3}50%{transform:scale(1) rotate(90deg);opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<text x="600" y="42" text-anchor="middle" font-size="34" font-weight="700" fill="#f4f7ff">About</text>
-<rect x="480" y="58" width="240" height="4" rx="2" fill="#d5def0" opacity=".18"/>
-<rect class="run" x="570" y="58" width="60" height="4" rx="2" fill="#5eb0ff"/>
+<g class="in"><text x="600" y="44" text-anchor="middle" font-size="34" font-weight="700" fill="#f4f7ff">About</text>
+<path class="sp" d="M511 22l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#5eb0ff"/>
+<path class="sp sp2" d="M689 22l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#14b8a6"/>
+<rect x="480" y="62" width="240" height="4" rx="2" fill="#d5def0" opacity=".18"/>
+<rect class="run" x="570" y="62" width="60" height="4" rx="2" fill="#5eb0ff"/></g>
 </svg>

@@ -1,12 +1,13 @@
 // Renders the contribution calendar as a mini-game: Glim, a small lantern-bot, hops across the active days.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
+import { THEMES as GLASS, card } from './glass.mjs'
 
-const STEP = 14, CELL = 11, LEFT = 30, TOP = 88, SPRITE_W = 32, SPRITE_H = 36
+const STEP = 20, CELL = 16, WIDTH = 1200, TOP = 118, SPEED = 230, SPRITE_W = 32, SPRITE_H = 36
 const LEVELS = ['NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE']
 const THEMES = {
-  dark: { cells: ['#161b22', '#0c2d5e', '#10509e', '#1a74e0', '#5eb0ff'], body: '#e6edf7', visor: '#0d1117', eye: '#22d3ee', bulb: '#ffd166', text: '#a9b6cc' },
-  light: { cells: ['#ebedf0', '#b6dcff', '#6cb6ff', '#2188f0', '#0a5cc2'], body: '#344054', visor: '#101828', eye: '#67e8f9', bulb: '#f59e0b', text: '#475467' },
+  dark: { cells: ['#ffffff14', '#0c2d5e', '#10509e', '#1a74e0', '#5eb0ff'], body: '#e6edf7', visor: '#0d1117', eye: '#22d3ee', bulb: '#ffd166', text: '#a9b6cc' },
+  light: { cells: ['#0b17301a', '#b6dcff', '#6cb6ff', '#2188f0', '#0a5cc2'], body: '#344054', visor: '#101828', eye: '#67e8f9', bulb: '#f59e0b', text: '#475467' },
 }
 
 export async function fetchCalendar(login, token) {
@@ -70,7 +71,8 @@ export function route(days) {
 export function render(days, theme) {
   const c = THEMES[theme]
   const columns = Math.max(...days.map(d => d.col)) + 1
-  const width = LEFT * 2 + columns * STEP, height = TOP + 7 * STEP + 16
+  // Centre the grid in a card as wide as the other sections.
+  const width = WIDTH, height = TOP + 7 * STEP + 56, LEFT = Math.round((width - columns * STEP + STEP - CELL) / 2)
   const x = col => LEFT + col * STEP, y = row => TOP + row * STEP
   const stand = d => ({ x: x(d.col) + CELL / 2 - SPRITE_W / 2, y: y(d.row) - SPRITE_H + 3 })
 
@@ -88,11 +90,11 @@ export function render(days, theme) {
   for (const day of route(days)) {
     const to = stand(day)
     const runTo = to.x - STEP * 2
-    if (runTo > at.x) move({ x: runTo, y: at.y }, (runTo - at.x) / 160)
+    if (runTo > at.x) move({ x: runTo, y: at.y }, (runTo - at.x) / SPEED)
     move(to, 0.26, 18)
     hits.push({ day, t })
   }
-  move({ x: width, y: at.y }, Math.max(0.6, (width - at.x) / 160))
+  move({ x: width, y: at.y }, Math.max(0.6, (width - at.x) / SPEED))
   const total = t + 2 // pause before the next lap
   const pct = s => `${((s / total) * 100).toFixed(3)}%`
 
@@ -106,11 +108,11 @@ export function render(days, theme) {
     css.push(`@keyframes b${i}{0%,${pct(t)}{transform:scale(1);opacity:1}${pct(t + 0.1)}{transform:scale(1.5);opacity:.9}${pct(t + 0.22)},${pct(t + 0.6)}{transform:scale(0);opacity:0}${pct(t + 0.9)}{transform:scale(1)}100%{transform:scale(1);opacity:1}}`)
     css.push(`@keyframes s${i}{0%,${pct(t)}{transform:scale(.4);opacity:0}${pct(t + 0.08)}{opacity:1}${pct(t + 0.45)},100%{transform:scale(2.2);opacity:0}}`)
     const at = `x="${x(day.col)}" y="${y(day.row)}"`, fill = c.cells[day.level]
-    const shards = [[0, 0], [8, 0], [0, 8], [8, 8]].map(([dx, dy]) => `<rect x="${x(day.col) + dx}" y="${y(day.row) + dy}" width="3" height="3"/>`).join('')
-    return `<rect class="a" ${at} width="${CELL}" height="${CELL}" rx="2.5" fill="${fill}" style="animation-name:b${i}"/><g class="a s" fill="${fill}" style="animation-name:s${i}">${shards}</g>`
+    const shards = [[0, 0], [12, 0], [0, 12], [12, 12]].map(([dx, dy]) => `<rect x="${x(day.col) + dx}" y="${y(day.row) + dy}" width="4" height="4"/>`).join('')
+    return `<rect class="a" ${at} width="${CELL}" height="${CELL}" rx="3.5" fill="${fill}" style="animation-name:b${i}"/><g class="a s" fill="${fill}" style="animation-name:s${i}">${shards}</g>`
   })
 
-  const grid = days.map(d => `<rect x="${x(d.col)}" y="${y(d.row)}" width="${CELL}" height="${CELL}" rx="2.5" fill="${c.cells[0]}"/>`).join('')
+  const grid = days.map(d => `<rect x="${x(d.col)}" y="${y(d.row)}" width="${CELL}" height="${CELL}" rx="3.5" fill="${c.cells[0]}"/>`).join('')
   // Glim, drawn on a 4px pixel grid (8 x 9 pixels).
   const px = (col, row, w, h, fill, cls = '') => `<rect${cls && ` class="${cls}"`} x="${col * 4}" y="${row * 4}" width="${w * 4}" height="${h * 4}" fill="${fill}"/>`
   const glim = [
@@ -120,6 +122,9 @@ export function render(days, theme) {
     px(1.5, 7.5, 1.5, 1.5, c.body, 'leg'), px(5, 7.5, 1.5, 1.5, c.body, 'leg two'),
   ].join('')
 
+  const glass = card(GLASS[theme], width, height)
+  const active = route(days).length
+  const legend = c.cells.map((fill, i) => `<rect x="${width - LEFT - 54 - (5 - i) * 20}" y="${height - 42}" width="14" height="14" rx="3" fill="${fill}"/>`).join('')
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="Glim, a small pixel lantern-bot, hopping across the contribution grid and popping active days">
 <title>Glim's commit run</title>
 <style>
@@ -132,9 +137,14 @@ export function render(days, theme) {
 @keyframes step{50%{transform:translateY(-4px)}}
 @keyframes glow{50%{opacity:.35}}
 ${css.join('\n')}
+${glass.css}
+text{font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<text x="${LEFT}" y="24" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="${c.text}">Glim's commit run</text>
+${glass.body}
+<text x="600" y="62" text-anchor="middle" font-size="24" font-weight="700" fill="${GLASS[theme].ink}">Glim's commit run</text>
+<text x="${LEFT}" y="${height - 30}" font-size="18" fill="${c.text}">${active} active days, every one popped</text>
+<text x="${width - LEFT - 166}" y="${height - 30}" text-anchor="end" font-size="18" fill="${c.text}">Less</text>${legend}<text x="${width - LEFT}" y="${height - 30}" text-anchor="end" font-size="18" fill="${c.text}">More</text>
 ${grid}
 ${boxes.join('')}
 <g class="x"><g class="y" shape-rendering="crispEdges">${glim}</g></g>
